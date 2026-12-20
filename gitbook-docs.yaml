@@ -1,9 +1,11 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
+  title: Am Scripts Docs
   structure:
     - type: space
       key: amgarage-docs
       title: AmGarage & AmVehicle
       path: docs
+      default: true
       content:
         directory: ./
