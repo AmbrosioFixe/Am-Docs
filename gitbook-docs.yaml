@@ -1,6 +1,6 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: Am Scripts Docs
+  title: Ambrosio Scripts Docs
   structure:
     - type: space
       key: amgarage-docs
