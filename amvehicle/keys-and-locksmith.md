@@ -11,7 +11,11 @@
 | **Database Keys Only** | `Config.ItemKeys = false`, `Config.DoorKeyBind = 'U'` | No inventory item required. Owners, shared key holders, and authorized fleet members can lock/unlock with `U` and start the engine. |
 
 {% hint style="info" %}
-`AmVehicle` includes `provide 'qbx_vehiclekeys'`, so dealerships and third-party scripts calling `exports.qbx_vehiclekeys:GiveKeys(...)` or `HasKeys(...)` automatically integrate with `AmVehicle`.
+`AmVehicle` provides **both** `qbx_vehiclekeys` and `qb-vehiclekeys` natively and intercepts `vehiclekeys:client:SetOwner`, `qb-vehiclekeys:server:AcquireVehicleKeys`, and `GiveKeys`/`RemoveKeys`/`HasKeys` exports with server-side anti-exploit checks.
+
+Dealerships such as **`jg-dealerships`**, **`qbx_vehicleshop`**, **`qb-vehicleshop`**, **`okokVehicleShop`**, **`vms_vehicleshop`**, and **`codem-vehicleshop`** grant physical keys automatically on purchase and test drives across **Qbox, QB-Core, and ESX Legacy** — simply choose `"qb-vehiclekeys"` or `"qbx_vehiclekeys"` (or `"auto"`) in your dealership config without installing any other key script.
+
+For legacy free `esx_vehicleshop` (which has no key event), add 1 line on vehicle purchase — see `AmVehicle/INSTALL/dealership_keys_snippet.lua`.
 {% endhint %}
 
 ---
@@ -28,10 +32,11 @@ Visit any Locksmith location configured in `Config.Locksmith.locations` (via `ox
 
 ---
 
-## Personal Vehicles Menu (`F1`) & Smart GPS
+## Personal Vehicles Menu (Radial Menu / `F1`) & Smart GPS
 
-Press **`F1`** (configurable via `Config.OpenPersonalMenu`) to open the **Personal Vehicles** panel:
+Open the **Personal Vehicles** panel from the `ox_lib` Radial Menu (`Config.OpenPersonalMenu = { 'radialmenu' }` or `'radialmenu'`, with automatic re-registration on login and `qbx_radialmenu` restarts) or via keybind (`{ 'keybind', 'F1' }`):
 - **Search** owned vehicles by plate, model, custom name, or garage name.
-- **Status Indicator**: Shows stored (green) vs outside (red) with garage tooltip on hover.
+- **Live Location & Status**: Every card displays whether the vehicle is **Stored** (`Garage: <name>`), **Outside** (`Outside • <last garage>`), or **Impounded** (`Impounded • <impound lot>`).
 - **1-Click Smart GPS**: On vehicles currently outside, marks the live vehicle coordinates on the map, tracks moving vehicles while streamed in, and **automatically clears the GPS blip** as soon as you enter the vehicle or arrive within `15m`.
+- **Automatic Rental Expiry Cleanup**: Expired rented and temporary vehicles are automatically purged from both the database and the world (across midnight and server restarts) so they never linger in the Personal Menu.
 - **1-Click Manage Keys Modal**: Grant shared keys to another player by their Server ID or revoke shared keys anytime. (The exact same modal opens seamlessly from the Keys button inside `AmGarage`.)

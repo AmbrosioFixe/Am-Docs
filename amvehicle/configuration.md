@@ -21,7 +21,7 @@ All core settings live in `AmVehicle/shared/config.lua`, and per-class lockpick/
 
 ```lua
 Config.PersonalVehicleMenu = true
-Config.OpenPersonalMenu    = { 'keybind', 'F1' } -- Or 'radialmenu'
+Config.OpenPersonalMenu    = { 'radialmenu' } -- 'radialmenu' | { 'radialmenu' } | { 'keybind', 'F1' }
 
 Config.ItemKeys            = true     -- true = physical carkey item | false = DB keys only
 Config.CarKeyItem          = 'carkey'

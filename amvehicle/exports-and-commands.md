@@ -35,17 +35,24 @@ exports.AmVehicle:FadeAndDeleteEntity(entity, timeoutMs)
 exports.AmVehicle:RefreshAwait()
 ```
 
-### `qbx_vehiclekeys` Compatibility Bridge (Server & Client)
-Because `AmVehicle` declares `provide 'qbx_vehiclekeys'`, third-party resources (such as `jg-dealerships`, `qbx_vehicleshop`, or job scripts) can call:
+### `qbx_vehiclekeys` & `qb-vehiclekeys` Compatibility Bridge (Server & Client)
+Because `AmVehicle` declares both `provide 'qbx_vehiclekeys'` and `provide 'qb-vehiclekeys'`, third-party resources (such as `jg-dealerships`, `qbx_vehicleshop`, `qb-vehicleshop`, `okokVehicleShop`, `vms_vehicleshop`, or job spawners — across **Qbox, QB-Core, and ESX Legacy**) work out of the box via:
 
 ```lua
--- Server
+-- Server exports
 exports.qbx_vehiclekeys:GiveKeys(source, vehicleEntity)
 exports.qbx_vehiclekeys:RemoveKeys(source, vehicleEntity)
 exports.qbx_vehiclekeys:HasKeys(source, vehicleEntity)
 
--- Client
+exports['qb-vehiclekeys']:GiveKeys(source, plate)
+exports['qb-vehiclekeys']:RemoveKeys(source, plate)
+exports['qb-vehiclekeys']:HasKeys(source, plate)
+
+-- Client exports & events (validated server-side against exploits)
 exports.qbx_vehiclekeys:HasKeys(vehicleEntity)
+exports['qb-vehiclekeys']:HasKeys(plateOrEntity)
+TriggerEvent('vehiclekeys:client:SetOwner', plate)
+TriggerServerEvent('qb-vehiclekeys:server:AcquireVehicleKeys', plate)
 ```
 
 ---

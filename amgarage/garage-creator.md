@@ -44,3 +44,14 @@ At the bottom of the Create form (and inside each Edit drawer), 3 interactive to
 | **Prop** | Spawns a parking meter prop (`prop_parkingpay`) instead of an NPC on `target` garages. |
 | **Rent a Vehicle** (`rent`) | Turns a `Custom` garage into a timed Rent-a-Car station (`1h / 2h / 4h / 8h` options, Cash/Bank payment, countdown timer shown in Garage UI). |
 | **Debug** | Draws the polyzone wireframe in-game for quick verification. |
+
+---
+
+## Automatic Vehicle Protection When Deleting Garages
+
+Deleting a garage or impound lot in `/amgarage` will **never lose player vehicles**:
+
+- **Other garages / impounds exist:** All stored or impounded vehicles inside the deleted garage are automatically moved to another compatible garage (matching vehicle type and job/gang fleet when applicable) or compatible impound lot.
+- **All garages or all impounds are deleted:** Vehicles are flagged as safely safeguarded (`orphanedGarage = true`) in the database — keeping impounded vehicles' fines, officer records, and embargoes intact — and are **automatically adopted** into the next compatible garage/impound you create (or on startup if `Config.DefaultGarages = true`).
+- **Safety fallback:** Even if garages are cleared directly in the database, any non-house vehicle pointing to a missing garage automatically appears in any compatible public garage or impound the player opens.
+

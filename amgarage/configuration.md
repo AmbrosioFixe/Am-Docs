@@ -8,7 +8,7 @@ All settings are located in `AmGarage/Config.lua` (kept open in `escrow_ignore`)
 | :--- | :--- | :--- |
 | `Config.Debug` | `false` | Enables debug commands (`/og`, `/crds`, `/czone`) and extra prints. Keep `false` in production. |
 | `Config.CommandGroup` | `'admin'` | Permission / ACE group required to open the `/amgarage` Creator & Editor UI. |
-| `Config.DefaultGarages` | `false` | Set `true` to load built-in garages from `DefaultGarages.lua` (Pillbox, Airport, Boats, Impounds, LSPD). |
+| `Config.DefaultGarages` | `true` | Set `true` to load built-in garages from `DefaultGarages.lua` (Pillbox, Airport, Boats, Impounds, LSPD), or `false` if managing all garages exclusively via `/amgarage`. |
 | `Config.ClearTimeBlip` | `120000` | Maximum duration (ms) for GPS waypoint blips before auto-clearing (also auto-clears on arrival). |
 | `Config.TargetDistance` | `10.0` | Interaction distance for `ox_target` garage NPCs, props, and vehicle storing. |
 

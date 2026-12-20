@@ -40,6 +40,20 @@
 
 ---
 
+### Do players automatically receive keys when buying a vehicle at a dealership?
+**Yes!** `AmVehicle` provides both `qbx_vehiclekeys` and `qb-vehiclekeys` natively (across Qbox, QB-Core, and ESX Legacy). In dealerships like `jg-dealerships`, `okokVehicleShop`, `vms_vehicleshop`, or `qb-vehicleshop`, simply set `VehicleKeys = "qb-vehiclekeys"` (or `"qbx_vehiclekeys"` / `"auto"`) — do **not** install `qbx_vehiclekeys` or `qb-vehiclekeys` separately.
+
+If you use the free default `esx_vehicleshop` (which has no key trigger), add 1 line on vehicle purchase using the snippet in `AmVehicle/INSTALL/dealership_keys_snippet.lua`.
+
+---
+
+### What happens to player vehicles if I delete a garage or delete ALL garages/impounds?
+No vehicles are ever lost:
+- If another compatible garage or impound exists, all vehicles inside the deleted garage are relocated there immediately.
+- If **all** garages or **all** impounds are deleted, affected vehicles are kept safely flagged (`orphanedGarage = true`) and automatically moved into the next compatible garage or impound you create in `/amgarage` (or load via `DefaultGarages`).
+
+---
+
 ### Which files are editable in the Escrow version?
 - **AmGarage**: `Config.lua`, `DefaultGarages.lua`, `framework.lua`, `INSTALL/*.lua`, `locales/*.json`, `web/images/*`, and `web/build/assets/*.css`.
 - **AmVehicle**: `shared/config.lua`, `shared/VehicleClassOptions.lua`, `server/framework.lua`, `resources/scriptBridge/scriptBridge.lua`, `import.lua`, `INSTALL/*.lua`, `sql/*.sql`, `locales/*.json`, and `web/build/assets/*.css`.
