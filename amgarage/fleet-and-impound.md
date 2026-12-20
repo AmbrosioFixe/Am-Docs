@@ -13,11 +13,12 @@
 4. Enable **Bosses add vehicles** (`bossAdd = true`) so job/gang bosses can manage the fleet in-game.
 
 ### Boss Fleet Management
-When `bossAdd = true`, authorized bosses can:
-- Open the **Fleet** button inside the Garage UI to add any eligible personal vehicle to the company/gang fleet or remove fleet vehicles.
-- Target any personal vehicle inside the garage zone (`ox_target`) to add it straight to the company fleet (already-fleet vehicles hide this option automatically).
-- Use `[G]` in `TextUI` mode or the radial menu entry.
-- When a boss **removes** a vehicle from the fleet, it automatically returns to personal ownership and restores its original personal garage (`metadata.prevParking`, or falls back to a valid public garage).
+When `bossAdd = true`, authorized bosses have access to a dedicated **Fleet Manager NUI** (matching the Garage theme):
+- Open it via the **Fleet** button inside the Garage UI, by targeting a garage NPC/prop (`ox_target`), via `[G]` in `TextUI` mode, or from the radial menu.
+- Add any eligible personal vehicle (or the vehicle you are currently driving, in 1 click) into the company/gang fleet.
+- Remove fleet vehicles safely:
+  - **Personal vehicles donated to the fleet** always retain their original owner (`owner` / `citizenid`) — even if a different boss later removes the vehicle, it returns to its **original owner** and original personal garage (`metadata.prevParking`, or falls back to a valid public garage).
+  - **Organization-owned fleet vehicles** (inserted directly in the database without a personal owner or with `owner == job/gang`) display an **Organization** badge and are protected from being claimed as personal vehicles.
 
 ---
 

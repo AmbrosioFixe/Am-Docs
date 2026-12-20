@@ -103,3 +103,25 @@ Config.Radio = {
 -- Example: Config.EngineSoundJobs = { mechanic = 0 }
 Config.EngineSoundJobs = {}
 ```
+
+---
+
+## Notifications (`Config.Notify`)
+
+All client-side notifications (locking/unlocking, keys, lockpicking, hotwiring, fake plates, transfers, etc.) are routed through `Config.Notify` inside `AmVehicle/shared/config.lua`. You can adjust position/duration or swap `lib.notify` for any notification script (`okokNotify`, `qb-core`, `esx`, etc.):
+
+```lua
+Config.Notify = function(data)
+    lib.notify({
+        title         = data.title,
+        description   = data.description,
+        position      = data.position or 'center-left',
+        icon          = data.icon or 'ban',
+        type          = data.type or 'warning',
+        iconAnimation = data.iconAnimation or 'beat',
+        iconColor     = data.iconColor or '#C53030',
+        duration      = data.duration or 2000,
+        showDuration  = true,
+    })
+end
+```
