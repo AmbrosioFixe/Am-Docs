@@ -6,7 +6,8 @@ When `Config.TransferGarage.enabled = true`, players opening any non-shared publ
 
 ### How It Works
 - Lists all **stored, non-impounded, non-fleet** personal vehicles currently parked in **other** garages whose vehicle type matches the current garage (e.g. boats cannot be transferred into a car garage).
-- Shows each vehicle's thumbnail, plate, current garage name, and the configured transfer fee (`Config.TransferGarage.price`, or **Free** when set to `0`).
+- Shows each vehicle's thumbnail, plate, current garage name, the configured transfer fee (`Config.TransferGarage.price`, or **Free** when set to `0`), and delivery time (`Config.TransferGarage.delay` in seconds, `0` = instant).
+- When `delay > 0`, the vehicle enters an **In transit** state with a **live 1-second countdown** in the Garage UI, persists across server restarts/logouts (`metadata.transferUntil`), and unlocks the **Retrieve** button automatically once delivered (enforced server-side).
 - Server-side validated: verifies ownership, stored status, distance to garage, slot capacity (for house garages), and deducts the fee from `paymentAccount` (with optional `fallbackAccount`).
 
 ---

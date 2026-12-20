@@ -1,0 +1,16 @@
+{
+    "AmGarage": {
+        "version": "1.0.0",
+        "download": "portal.cfx.re/assets/granted-assets",
+        "notes": [
+            "Initial commercial release with unified themeable UI, /amgarage creator, job/gang fleets, timed impounds, garage transfers with delivery timer, and housing exports."
+        ]
+    },
+    "AmVehicle": {
+        "version": "1.0.0",
+        "download": "portal.cfx.re/assets/granted-assets",
+        "notes": [
+            "Initial commercial release with persistent vehicles, physical keys, Locksmith NPC, Personal Vehicles menu, Car Radio, Lockpick/Hotwire, Fake Plates, and dealership key bridge."
+        ]
+    }
+}

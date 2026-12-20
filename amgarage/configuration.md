@@ -73,6 +73,7 @@ Allows job/society/gang garages with `isShared = true`, `fleet = true`, or `boss
 Config.TransferGarage = {
     enabled = true,
     price = 250,               -- Fee per transfer (0 = free)
+    delay = 60,                -- Delivery time in seconds before the vehicle can be retrieved (0 = instant)
     paymentAccount = 'bank',   -- Primary account: 'bank' or 'money'
     fallbackAccount = 'money', -- Secondary account if primary lacks funds (false to disable)
     allowHouseGarages = true,  -- Allow transferring vehicles into housing garages
