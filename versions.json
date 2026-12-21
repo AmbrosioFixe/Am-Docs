@@ -7,7 +7,7 @@
         ]
     },
     "AmVehicle": {
-        "version": "1.0.2",
+        "version": "1.0.4",
         "download": "portal.cfx.re/assets/granted-assets",
         "notes": [
             "Initial commercial release with persistent vehicles, physical keys, Locksmith NPC, Personal Vehicles menu, Car Radio, Lockpick/Hotwire, Fake Plates, and dealership key bridge."
