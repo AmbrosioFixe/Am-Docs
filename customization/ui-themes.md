@@ -9,6 +9,7 @@ Every single NUI in **AmGarage** and **AmVehicle** is styled through plain CSS c
 | **Garage & Impound NUI** | `AmGarage/web/build/assets/garage.css` | `--amg-*` |
 | **Admin Creator (`/amgarage`)** | `AmGarage/web/build/assets/admin.css` | `--ama-*` |
 | **Personal Vehicles (`F1`) & Keys** | `AmVehicle/web/build/assets/personal.css` | `--amp-*` |
+| **Locksmith NPC NUI** | `AmVehicle/web/build/assets/locksmith.css` | `--aml-*` |
 | **Car Radio NUI** | `AmVehicle/web/build/assets/radio.css` | `--amr-*` |
 
 {% hint style="info" %}

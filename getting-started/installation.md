@@ -12,7 +12,7 @@ Open the `AmVehicle/sql/` folder and import **only the single `.sql` file** matc
 {% tab title="Qbox / QB-Core" %}
 Import `AmVehicle/sql/qbox_qbcore.sql` into your database.
 
-Adds/ensures `mileage`, `parking`, `stored`, `pound`, `job`, `type`, `coords`, and `metadata` columns on `player_vehicles` without overwriting existing player vehicles.
+Adds/ensures `mileage`, `metadata`, `pound`, `stored`, `type`, and `job` columns on `player_vehicles` and automatically migrates existing Qbox/QB-Core `state` values (`1` = stored, `2` = impounded) without losing any player vehicles.
 {% endtab %}
 
 {% tab title="ESX / Standalone" %}
@@ -32,6 +32,10 @@ Adds required persistence & garage columns (`mileage`, `parking`, `stored`, `pou
 The `amgarages` table used by **AmGarage** is created automatically on first server start — no separate SQL import is needed for `AmGarage`.
 {% endhint %}
 
+### Migrating from Another Garage Script (`qbx_garages`, `qb-garages`, `jg-advancedgarages`, `cd_garage`, `esx_garage`)
+- **Old garage names are migrated automatically:** On first startup, **AmGarage** automatically detects vehicles parked in old garage names from previous scripts (e.g. `pillboxgarage`, `motelgarage`, `Legion Square`) and moves them into a compatible garage (`Pillbox Hill`, `Los Santos Airport Garage`, `La Puerta Boat Garage`, or `Impound Car`).
+- **From `jg-advancedgarages` or `cd_garage`:** Uncomment and run the 2 optional migration lines at the bottom of your `.sql` file (`in_garage = 1` → `stored = 1`, `impound = 1` → `pound = '1'`) once before starting the server so stored/impounded states transfer cleanly.
+
 ---
 
 ## Step 2 — Disable Conflicting Key Scripts
@@ -39,7 +43,7 @@ The `amgarages` table used by **AmGarage** is created automatically on first ser
 {% hint style="warning" %}
 **Important for Qbox & QB-Core servers:** Disable or remove `qbx_vehiclekeys` / `qb-vehiclekeys` from your `server.cfg`!
 
-`AmVehicle` already includes `provide 'qbx_vehiclekeys'` and implements its own locks, lockpicking, hotwiring, and key-gated engine ignition. Running both resources simultaneously will cause double key checks and lockpick conflicts.
+`AmVehicle` already includes `provide 'qbx_vehiclekeys'` and `provide 'qb-vehiclekeys'` and implements its own locks, lockpicking, hotwiring, and key-gated engine ignition. Running both resources simultaneously will cause double key checks and lockpick conflicts.
 {% endhint %}
 
 ---

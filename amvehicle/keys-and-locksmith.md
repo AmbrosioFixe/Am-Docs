@@ -22,13 +22,17 @@ For legacy free `esx_vehicleshop` (which has no key event), add 1 line on vehicl
 
 ## Locksmith NPC
 
-Visit any Locksmith location configured in `Config.Locksmith.locations` (via `ox_target` or `[E]` TextUI) to manage keys for your owned vehicles:
+Visit any Locksmith location configured in `Config.Locksmith.locations` (via `ox_target` or `[E]` TextUI) to open the custom **Graphite Locksmith NUI** — complete with live search, vehicle lock version & shared-key counts, one-click key duplication, and inline lock-change confirmation:
 
 1. **Copy Key** (`copyPrice`, default `$150`): Prints a physical duplicate `carkey` item linked to the vehicle's current `lockVersion`.
 2. **Change Locks** (`changeLockPrice`, default `$500`):
    - Increments the vehicle's `lockVersion` in the database and live statebag.
    - Immediately **invalidates every old or stolen physical key** (attempting to use an outdated key notifies the player that the locks were changed).
    - Revokes all shared DB key accesses and issues a fresh key matching the new lock version.
+
+{% hint style="info" %}
+The Locksmith NPC and blips are **automatically disabled** when `Config.ItemKeys = false`, since database-only keys are already managed directly through the Personal Vehicles menu.
+{% endhint %}
 
 ---
 

@@ -37,7 +37,8 @@ Edit `AmVehicle/shared/VehicleClassOptions.lua` to tune skill-check difficulty p
 - Sit in the **driver seat** of an owned vehicle and use the `carradio` item to permanently install a stereo in that vehicle.
 - Open the Radio NUI via `ox_lib` Radial Menu (`Config.Radio.radial = true`), optional command, or optional keybind:
   - Paste any YouTube / direct audio URL, adjust volume, seek timeline, pause/stop, and save favorite tracks to a searchable slide-out playlist drawer.
-  - 3D audio stays synced to the moving vehicle for nearby players within `Config.Radio.distance`.
+  - 3D audio stays synced to the moving vehicle for nearby players within `Config.Radio.distance` (even if a fake plate is installed or removed mid-song).
+  - **Automatic GTA Radio Mute**: While custom Car Radio music is playing, the native GTA V vehicle radio is automatically muted for the driver and all passengers (and re-enabled when paused or stopped).
 
 ---
 

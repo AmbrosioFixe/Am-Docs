@@ -3,7 +3,7 @@
 ### Players see "Searching for keys" or need to lockpick twice on Qbox / QB-Core
 **Cause:** `qbx_vehiclekeys` or `qb-vehiclekeys` is still running alongside `AmVehicle`.
 
-**Fix:** Remove/comment out `ensure qbx_vehiclekeys` (or `qb-vehiclekeys`) in your `server.cfg` and restart the server. `AmVehicle` already provides `qbx_vehiclekeys` compatibility natively.
+**Fix:** Remove/comment out `ensure qbx_vehiclekeys` (or `qb-vehiclekeys`) in your `server.cfg` and restart the server. `AmVehicle` already provides both `qbx_vehiclekeys` and `qb-vehiclekeys` compatibility natively.
 
 ---
 
@@ -57,3 +57,9 @@ No vehicles are ever lost:
 ### Which files are editable in the Escrow version?
 - **AmGarage**: `Config.lua`, `DefaultGarages.lua`, `framework.lua`, `INSTALL/*.lua`, `locales/*.json`, `web/images/*`, and `web/build/assets/*.css`.
 - **AmVehicle**: `shared/config.lua`, `shared/VehicleClassOptions.lua`, `server/framework.lua`, `resources/scriptBridge/scriptBridge.lua`, `import.lua`, `INSTALL/*.lua`, `sql/*.sql`, `locales/*.json`, and `web/build/assets/*.css`.
+
+---
+
+### Where can I find official links & open-source repositories?
+- **Documentation (GitBook):** https://am-scripts-1.gitbook.io/am-scripts-docs
+- **GitHub:** https://github.com/AmbrosioFixe

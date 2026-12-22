@@ -56,10 +56,14 @@ Config.VehicleDensity = {
 
 ## Locksmith (Key Copies & Lock Replacement)
 
+{% hint style="info" %}
+Automatically disabled when `Config.ItemKeys = false` — DB-only keys can already be shared or revoked directly inside the Personal Vehicles menu.
+{% endhint %}
+
 ```lua
 Config.Locksmith = {
     enabled = true,
-    copyPrice = 150,           -- Price to duplicate a physical key (requires Config.ItemKeys = true)
+    copyPrice = 150,           -- Price to duplicate a physical key
     changeLockPrice = 500,     -- Price to change locks (invalidates old/stolen keys & revokes shared DB keys)
     paymentAccount = 'money',  -- Primary account: 'money' (cash) or 'bank'
     fallbackToBank = true,     -- Fall back to bank if cash is insufficient
