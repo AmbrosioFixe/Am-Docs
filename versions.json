@@ -7,10 +7,12 @@
         ]
     },
     "AmVehicle": {
-        "version": "1.0.4",
+        "version": "1.0.5",
         "download": "portal.cfx.re/assets/granted-assets",
         "notes": [
-            "Initial commercial release with persistent vehicles, physical keys, Locksmith NPC, Personal Vehicles menu, Car Radio, Lockpick/Hotwire, Fake Plates, and dealership key bridge."
+            "Custom Graphite NUI for the Locksmith (live search, 1-click Copy Key, inline Change Locks confirmation, lock version & shared keys display).",
+            "Locksmith automatically disables itself when Config.ItemKeys = false.",
+            "Car Radio now automatically mutes the native GTA vehicle radio for all occupants while playing, and stays synced when applying/removing fake plates."
         ]
     }
 }
